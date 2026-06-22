@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Posts Overzicht - Keringhuis</title>
+    <meta name="description" content="Beheer al je LinkedIn posts voor Keringhuis">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="header-left">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i data-lucide="linkedin"></i>
+                    </div>
+                    <div class="logo-text-group">
+                        <span class="logo-text">LinkedIn Posts</span>
+                        <span class="logo-sub">Keringhuis</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-stats">
+                    <span class="header-stat-text" id="headerStatText">0 posts</span>
+                </div>
+                <button class="btn btn-accent" id="btnAddPost">
+                    <i data-lucide="plus"></i> Nieuwe Post
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+        <!-- Filters Bar -->
+        <div class="filters-card">
+            <div class="filter-group search-group">
+                <label for="searchInput"><i data-lucide="search"></i> Zoeken</label>
+                <input type="text" id="searchInput" placeholder="Zoek op titel of inhoud...">
+            </div>
+            <div class="filter-group">
+                <label for="filterCategory"><i data-lucide="tag"></i> Categorie</label>
+                <select id="filterCategory">
+                    <option value="Alle">Alle</option>
+                    <option value="Keringhuis/events">Keringhuis/events</option>
+                    <option value="Samenwerkingen">Samenwerkingen</option>
+                    <option value="Opleidingsinstituut">Opleidingsinstituut</option>
+                    <option value="Kennisdeling en innovatie">Kennisdeling en innovatie</option>
+                    <option value="Bedrijven">Bedrijven</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card stat-published">
+                <div class="stat-icon-wrap published">
+                    <i data-lucide="check-circle-2"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Geposte Posts</span>
+                    <span class="stat-value" id="statPublished">0</span>
+                </div>
+            </div>
+            <div class="stat-card stat-scheduled">
+                <div class="stat-icon-wrap scheduled">
+                    <i data-lucide="clock"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Geplande Posts</span>
+                    <span class="stat-value" id="statScheduled">0</span>
+                </div>
+            </div>
+            <div class="stat-card stat-total">
+                <div class="stat-icon-wrap total">
+                    <i data-lucide="calendar"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Totaal Posts</span>
+                    <span class="stat-value" id="statTotal">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Published Posts Section -->
+        <section class="posts-section">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <i data-lucide="check-circle-2" class="section-icon published"></i>
+                    <h2>Geposte Posts</h2>
+                    <span class="section-count" id="publishedCount">(0)</span>
+                </div>
+            </div>
+            <div class="posts-list" id="publishedPostsList">
+                <!-- Dynamically populated -->
+            </div>
+            <div class="posts-empty" id="publishedEmpty" style="display:none;">
+                <i data-lucide="inbox"></i>
+                <p>Geen geposte posts gevonden.</p>
+            </div>
+        </section>
+
+        <!-- Scheduled Posts Section -->
+        <section class="posts-section">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <i data-lucide="clock" class="section-icon scheduled"></i>
+                    <h2>Geplande Posts</h2>
+                    <span class="section-count" id="scheduledCount">(0)</span>
+                </div>
+            </div>
+            <div class="posts-list" id="scheduledPostsList">
+                <!-- Dynamically populated -->
+            </div>
+            <div class="posts-empty" id="scheduledEmpty" style="display:none;">
+                <i data-lucide="inbox"></i>
+                <p>Geen geplande posts gevonden.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Post Detail Modal -->
+    <div class="modal-overlay" id="modalPostDetail">
+        <div class="modal-box modal-large">
+            <div class="modal-header">
+                <div class="modal-header-info">
+                    <h3 id="detailTitle">Post Titel</h3>
+                    <div class="modal-meta">
+                        <span class="meta-item" id="detailDate"><i data-lucide="calendar"></i> --</span>
+                        <span class="meta-item" id="detailCategory"><i data-lucide="eye"></i> --</span>
+                        <span class="status-badge" id="detailStatus">--</span>
+                    </div>
+                </div>
+                <div class="modal-header-actions">
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-icon" id="detailNotionLink" title="Open in Notion" style="display:none;">
+                        <i data-lucide="external-link"></i>
+                    </a>
+                    <button class="btn-close" data-close="modalPostDetail"><i data-lucide="x"></i></button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="post-content-rendered" id="detailContent">
+                    <!-- Rendered content -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="btnToggleStatus">
+                    <i data-lucide="refresh-cw"></i> <span id="toggleStatusText">Als Gepost markeren</span>
+                </button>
+                <button class="btn btn-edit" id="btnEditPost">
+                    <i data-lucide="edit-2"></i> Bewerken
+                </button>
+                <button class="btn btn-danger" id="btnDeletePost">
+                    <i data-lucide="trash-2"></i> Verwijderen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Post Modal -->
+    <div class="modal-overlay" id="modalAddPost">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="addEditModalTitle">Nieuwe LinkedIn Post</h3>
+                <button class="btn-close" data-close="modalAddPost"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="formPost">
+                    <input type="hidden" id="postInputId">
+                    <div class="form-group">
+                        <label for="postInputTitle">Titel *</label>
+                        <input type="text" id="postInputTitle" required placeholder="Bijv: Onderhoudseizoen met Canva">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="postInputDate">Datum *</label>
+                            <input type="date" id="postInputDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="postInputStatus">Status</label>
+                            <select id="postInputStatus">
+                                <option value="scheduled">Gepland</option>
+                                <option value="published">Gepost</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="postInputCategory">Categorie</label>
+                        <select id="postInputCategory">
+                            <option value="Keringhuis/events">Keringhuis/events</option>
+                            <option value="Samenwerkingen">Samenwerkingen</option>
+                            <option value="Opleidingsinstituut">Opleidingsinstituut</option>
+                            <option value="Kennisdeling en innovatie">Kennisdeling en innovatie</option>
+                            <option value="Bedrijven">Bedrijven</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="postInputContent">Inhoud</label>
+                        <textarea id="postInputContent" rows="8" placeholder="Schrijf hier de inhoud van je LinkedIn post..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="postInputNotion">Notion URL (optioneel)</label>
+                        <input type="url" id="postInputNotion" placeholder="https://app.notion.com/p/...">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-close="modalAddPost">Annuleren</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i data-lucide="plus"></i> <span id="formSubmitText">Post Toevoegen</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
